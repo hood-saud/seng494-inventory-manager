@@ -3,7 +3,14 @@
 SENG 494 Group Project. Main resource: **products**; second resource: **suppliers**.
 One supplier has many products; each product belongs to one supplier.
 
-Leader: **HOUD SAUD ALSHAMMRI — 202206724**. Other members and actual deadlines: pending.
+| Student name | Student ID | Role |
+| --- | --- | --- |
+| HOUD SAUD ALSHAMMRI | 202206724 | Team leader |
+| Mohammed Husain Alhumaid | 202101485 | Team member |
+| Saud Abdulaziz Al Subhan | 202205498 | Team member |
+| Faisal Al Subhan | 202206519 | Team member |
+
+Actual course deadlines: pending.
 
 | Folder | Contents |
 | --- | --- |

@@ -11,7 +11,7 @@ Complete your own copy. Rate each teammate from 1 (very limited contribution) to
 | --- | --- | --- |
 | | | |
 | | | |
-| Optional third teammate | | |
+| | | |
 
 Additional comments: ____________________
 

@@ -1,7 +1,8 @@
 # Submission checklist
 
 - [ ] Confirm this application choice is available in your section.
-- [ ] Enter the 3–4 actual members and actual course deadlines.
+- [x] Record the four team members and identify the leader.
+- [ ] Enter the actual course deadlines.
 - [ ] Create the single shared repository; add the instructor and all teammates.
 - [ ] Include both phases, each README, SQL script, migrations and seeders.
 - [ ] Every member writes code in both phases; record actual feature branches, reviewed PRs and meeting notes.

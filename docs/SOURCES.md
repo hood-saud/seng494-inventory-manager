@@ -18,4 +18,4 @@ Laravel 12 supports the PHP 8.2 version in the student's XAMPP setup. The lock c
 Team acknowledgment after personal review:
 We disclose the assistance and sources above. Our actual code contributions, reviews, meetings, tests and presentation roles are recorded honestly. Each member can explain the submitted work.
 
-Record names, review dates and actual PR links in `TEAMWORK.md` when complete.
+Record review dates and actual PR links in `TEAMWORK.md` when complete.

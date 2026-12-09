@@ -1,7 +1,14 @@
 # Team workflow and contributions
 
-Leader: HOUD SAUD ALSHAMMRI — 202206724.
-Member 2: pending. Member 3: pending. Optional member 4: pending. Allowed size: 3–4 including the leader.
+| Student name | Student ID | Role |
+| --- | --- | --- |
+| HOUD SAUD ALSHAMMRI | 202206724 | Team leader |
+| Mohammed Husain Alhumaid | 202101485 | Team member |
+| Saud Abdulaziz Al Subhan | 202205498 | Team member |
+| Faisal Al Subhan | 202206519 | Team member |
+
+Team size: four students, including the leader.
+
 Repository URL: pending. Instructor GitHub username/access: pending. Actual due date: pending.
 
 The initial implementation is an AI-assisted starting version. Each member must personally write code in **both** phases, review a teammate's pull request, test their changes and present. Do not claim the initial AI commits as member work or backdate records.
@@ -10,10 +17,10 @@ The initial implementation is an AI-assisted starting version. Each member must 
 
 | Member | Phase 1 coding task | Phase 2 coding task | Presentation focus |
 | --- | --- | --- | --- |
-| HOUD, leader | Add supplier filtering to the product list | Add sorting by price/quantity using an allowlist | Routing, integration, role protection |
-| Member 2 | Add supplier search | Add supplier search with preserved pagination filters | SQL/relationships and supplier module |
-| Member 3 | Add a per-product low-stock threshold | Add the same threshold through a migration and Form Requests | Validation, stock display, tests |
-| Member 4, if present | Add a read-only filtered inventory CSV export | Add a matching authorized CSV export | Export safety and test evidence |
+| HOUD SAUD ALSHAMMRI, leader | Add supplier filtering to the product list | Add sorting by price/quantity using an allowlist | Routing, integration, role protection |
+| Mohammed Husain Alhumaid | Add supplier search | Add supplier search with preserved pagination filters | SQL/relationships and supplier module |
+| Saud Abdulaziz Al Subhan | Add a per-product low-stock threshold | Add the same threshold through a migration and Form Requests | Validation, stock display, tests |
+| Faisal Al Subhan | Add a read-only filtered inventory CSV export | Add a matching authorized CSV export | Export safety and test evidence |
 
 These are **proposed, not completed or assigned contributions**. Confirm assignments as a team. The current app works without them; they provide meaningful changes to implement and demonstrate. Any CSV feature should neutralize spreadsheet formula prefixes.
 
@@ -40,6 +47,6 @@ git push -u origin feature/your-task
 | Member | Phase 1 code/PR | Phase 2 code/PR | PR reviewed | Tests personally run | Presentation section |
 | --- | --- | --- | --- | --- | --- |
 | HOUD SAUD ALSHAMMRI | | | | | |
-| Member 2 | | | | | |
-| Member 3 | | | | | |
-| Member 4, if applicable | | | | | |
+| Mohammed Husain Alhumaid | | | | | |
+| Saud Abdulaziz Al Subhan | | | | | |
+| Faisal Al Subhan | | | | | |
