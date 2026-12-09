@@ -1,0 +1,1 @@
+<div class="panel narrow"><h1><?= e($title) ?></h1><p><?= e($message) ?></p><a href="<?= e(url('products.index')) ?>">Back to inventory</a></div>
