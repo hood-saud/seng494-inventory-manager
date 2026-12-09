@@ -1,0 +1,1 @@
+@foreach(['success','error','status'] as $kind)@if(session($kind))<div class="notice {{ $kind }}" role="status">{{ session($kind) }}</div>@endif @endforeach

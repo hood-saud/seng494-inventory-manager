@@ -1,0 +1,4 @@
+<x-guest-layout><h2>Welcome back</h2><p class="muted">Sign in to manage your inventory.</p><x-flash/>
+<form method="POST" action="{{ route('login') }}">@csrf<x-field name="email" label="Email address" type="email" required autofocus autocomplete="username"/><x-field name="password" label="Password" type="password" required autocomplete="current-password"/>
+<label class="check"><input type="checkbox" name="remember" value="1"> Remember me</label><button class="button wide">Sign in</button></form>
+<div class="auth-links"><a href="{{ route('password.request') }}">Forgot password?</a><a href="{{ route('register') }}">Create a user account</a></div></x-guest-layout>

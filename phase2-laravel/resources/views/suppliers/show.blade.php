@@ -1,0 +1,3 @@
+@extends('layouts.main')
+@section('title',$supplier->name)
+@section('content')<div class="page-heading"><div><p class="eyebrow">SUPPLIER DETAILS</p><h1>{{ $supplier->name }}</h1><p class="muted">{{ $supplier->email }} · {{ $supplier->phone }}</p></div><a href="{{ route('suppliers.index') }}">Back to suppliers</a></div>@if(auth()->user()->role==='admin')<div class="form-actions"><a class="button" href="{{ route('suppliers.edit',$supplier) }}">Edit supplier</a><a class="danger-link" href="{{ route('suppliers.confirm-delete',$supplier) }}">Delete supplier</a></div>@endif<h2>Products from this supplier</h2>@include('products.results')@endsection

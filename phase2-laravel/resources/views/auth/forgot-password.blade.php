@@ -1,0 +1,1 @@
+<x-guest-layout><h2>Reset your password</h2><p class="muted">Enter your email to request a reset link.</p><x-flash/><form method="POST" action="{{ route('password.email') }}">@csrf<x-field name="email" label="Email address" type="email" required/><button class="button wide">Send reset link</button></form><p><a href="{{ route('login') }}">Back to sign in</a></p></x-guest-layout>
