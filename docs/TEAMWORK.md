@@ -9,7 +9,7 @@
 
 Team size: four students, including the leader.
 
-Repository URL: pending. Instructor GitHub username/access: pending. Actual due date: pending.
+Repository: https://github.com/hood-saud/seng494-inventory-manager (public at the instructor's request, as reported by HOUD). Instructor and teammate GitHub usernames/access: pending. Actual due date: pending.
 
 The initial implementation is an AI-assisted starting version. Each member must personally write code in **both** phases, review a teammate's pull request, test their changes and present. Do not claim the initial AI commits as member work or backdate records.
 
@@ -26,7 +26,7 @@ These are **proposed, not completed or assigned contributions**. Confirm assignm
 
 ## Working in the shared repository
 
-1. Create one private GitHub repository and invite all members and the instructor. Upload the supplied genuine history; do not create a new history attributed to the students.
+1. Use the shared public repository linked above and invite all members and the instructor. The original implementation history has been uploaded with its AI authorship intact. Keep credentials and runtime files out of Git.
 2. The supplied `main` is the initial scope commit; `feature/initial-implementation` contains the generated implementation. Push both, create a PR for that branch, review it together and merge through GitHub.
 3. Each member updates `main`, creates a branch such as `feature/supplier-search`, writes and tests their own change, and commits it using their own configured identity.
 4. Open a PR with a short description and test results. Another member reviews the actual diff. Resolve comments and merge through the PR.
@@ -46,7 +46,7 @@ git push -u origin feature/your-task
 
 | Member | Phase 1 code/PR | Phase 2 code/PR | PR reviewed | Tests personally run | Presentation section |
 | --- | --- | --- | --- | --- | --- |
-| HOUD SAUD ALSHAMMRI | | | | | |
+| HOUD SAUD ALSHAMMRI | | | | Reported local Windows checks on 9 December 2026; see TESTING.md | |
 | Mohammed Husain Alhumaid | | | | | |
 | Saud Abdulaziz Al Subhan | | | | | |
 | Faisal Al Subhan | | | | | |
