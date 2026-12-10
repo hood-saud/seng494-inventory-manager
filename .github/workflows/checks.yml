@@ -1,0 +1,33 @@
+name: Project checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_mysql, pdo_sqlite, fileinfo, gd, dom
+          coverage: none
+          tools: composer:v2
+      - name: Check custom MVC syntax
+        run: find phase1-mvc -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Install locked dependencies
+        working-directory: phase2-laravel
+        run: composer install --no-interaction --prefer-dist
+      - name: Configure isolated tests
+        working-directory: phase2-laravel
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+      - name: Check Laravel behavior
+        working-directory: phase2-laravel
+        run: php artisan test

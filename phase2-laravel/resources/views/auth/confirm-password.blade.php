@@ -1,0 +1,1 @@
+<x-guest-layout><h2>Confirm your password</h2><form method="POST" action="{{ route('password.confirm') }}">@csrf<x-field name="password" label="Password" type="password" required/><button class="button wide">Confirm</button></form></x-guest-layout>

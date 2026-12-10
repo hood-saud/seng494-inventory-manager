@@ -1,0 +1,4 @@
+@extends('layouts.main')
+@section('title',$supplier->exists?'Edit supplier':'Add supplier')
+@section('content')<div class="page-heading"><div><p class="eyebrow">SUPPLIER DETAILS</p><h1>{{ $supplier->exists?'Edit supplier':'Add supplier' }}</h1></div><a href="{{ route('suppliers.index') }}">Back to suppliers</a></div><section class="panel form-panel"><form method="POST" action="{{ $supplier->exists?route('suppliers.update',$supplier):route('suppliers.store') }}">@csrf @if($supplier->exists)@method('PUT')@endif
+<x-field name="name" label="Company name" :value="$supplier->name" required maxlength="120"/><x-field name="email" label="Email address" type="email" :value="$supplier->email" required maxlength="254"/><x-field name="phone" label="Phone number" :value="$supplier->phone" required maxlength="25"/><div class="form-actions"><button class="button">Save supplier</button><a href="{{ route('suppliers.index') }}">Cancel</a></div></form></section>@endsection

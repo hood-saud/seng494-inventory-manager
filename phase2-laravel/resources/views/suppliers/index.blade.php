@@ -1,0 +1,4 @@
+@extends('layouts.main')
+@section('title','Suppliers')
+@section('content')<div class="page-heading"><div><p class="eyebrow">YOUR SUPPLY NETWORK</p><h1>Suppliers</h1><p class="muted">{{ $suppliers->total() }} supplier relationships</p></div>@if(auth()->user()->role==='admin')<a class="button" href="{{ route('suppliers.create') }}">+ Add supplier</a>@endif</div>
+<div class="panel table-panel"><table><thead><tr><th>Company</th><th>Email</th><th>Phone</th><th>Products</th><th>Details</th></tr></thead><tbody>@forelse($suppliers as $supplier)<tr><td><strong>{{ $supplier->name }}</strong></td><td>{{ $supplier->email }}</td><td>{{ $supplier->phone }}</td><td>{{ $supplier->products_count }}</td><td><a href="{{ route('suppliers.show',$supplier) }}">View →</a></td></tr>@empty<tr><td colspan="5" class="empty">No suppliers yet.</td></tr>@endforelse</tbody></table></div><x-pager :paginator="$suppliers"/>@endsection

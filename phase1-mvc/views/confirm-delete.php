@@ -1,0 +1,1 @@
+<section class="panel narrow"><p class="eyebrow">CONFIRM DELETION</p><h1><?= e($title) ?></h1><p>Delete <strong><?= e($name) ?></strong>? This action cannot be undone.</p><form method="post" action="<?= e($action) ?>"><?= csrf_field() ?><div class="form-actions"><button class="button danger">Delete</button><a href="<?= e($back) ?>">Cancel</a></div></form></section>

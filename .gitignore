@@ -3,11 +3,12 @@
 **/.env
 **/.env.*
 !**/.env.example
-**/config/database.php
+phase1-mvc/config/database.php
 **/*.sqlite
 **/*.sqlite-*
 **/.phpunit.result.cache
 **/.phpunit.cache/
+**/.php-cs-fixer.cache
 **/public/storage
 **/public/hot
 **/*.log

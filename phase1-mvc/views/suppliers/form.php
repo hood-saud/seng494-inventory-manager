@@ -1,0 +1,4 @@
+<div class="page-heading"><div><p class="eyebrow">SUPPLIER DETAILS</p><h1><?= e($title) ?></h1></div><a href="<?= e(url('suppliers.index')) ?>">Back to suppliers</a></div>
+<section class="panel form-panel"><form method="post" action="<?= e(url($id ? 'suppliers.update' : 'suppliers.store', $id ? ['id' => $id] : [])) ?>"><?= csrf_field() ?>
+<?php foreach (['name' => 'Company name', 'email' => 'Email address', 'phone' => 'Phone number'] as $field => $label) { ?><label for="<?= e($field) ?>"><?= e($label) ?></label><input id="<?= e($field) ?>" type="<?= $field === 'email' ? 'email' : 'text' ?>" name="<?= e($field) ?>" value="<?= e($supplier[$field]) ?>" required><?php if (isset($errors[$field])) { ?><p class="field-error"><?= e($errors[$field]) ?></p><?php } ?><?php } ?>
+<div class="form-actions"><button class="button">Save supplier</button><a href="<?= e(url('suppliers.index')) ?>">Cancel</a></div></form></section>

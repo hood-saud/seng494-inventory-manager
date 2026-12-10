@@ -1,0 +1,1 @@
+<x-guest-layout><h2>Verify your email</h2><p>Use the verification link in your email.</p><x-flash/><form method="POST" action="{{ route('verification.send') }}">@csrf<button class="button">Resend verification link</button></form><form method="POST" action="{{ route('logout') }}">@csrf<button class="button secondary">Log out</button></form></x-guest-layout>

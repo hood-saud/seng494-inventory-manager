@@ -1,0 +1,3 @@
+@extends('layouts.main')
+@section('title','Confirm deletion')
+@section('content')<section class="panel narrow"><p class="eyebrow">CONFIRM DELETION</p><h1>Delete {{ $name }}?</h1><p>This action cannot be undone. Suppliers with products cannot be deleted.</p><form method="POST" action="{{ $action }}">@csrf @method('DELETE')<div class="form-actions"><button class="button danger">Delete</button><a href="{{ $back }}">Cancel</a></div></form></section>@endsection

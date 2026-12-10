@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in · Stockroom</title><link rel="stylesheet" href="{{ asset('css/app.css') }}"></head>
+<body><header class="site-header"><a class="brand" href="{{ url('/') }}"><span class="brand-icon">S</span> Stockroom <small>Inventory Manager</small></a><span class="muted">Laravel edition</span></header>
+<main class="container"><div class="auth-grid"><section><p class="eyebrow">YOUR INVENTORY, IN ONE PLACE</p><h1>Keep stock.<br>Stay organised.</h1><p class="lead">Products, suppliers and the details that keep your work moving.</p><div class="accent-line"></div></section><section class="panel">{{ $slot }}</section></div></main></body></html>
