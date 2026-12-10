@@ -20,8 +20,13 @@ class ProductController extends Controller
             ->when($filters['q'] ?? null, fn ($query, $term) => $query->where(fn ($q) => $q->where('name', 'like', '%'.$term.'%')->orWhere('sku', 'like', '%'.$term.'%')))
             ->when($filters['supplier_id'] ?? null, fn ($q, $id) => $q->where('supplier_id', $id))
             ->when(($filters['stock'] ?? '') === 'low', fn ($q) => $q->where('quantity', '<=', 5))
-            ->latest('id')->paginate(12)->withQueryString();
-        if ($request->ajax()) {
+            ->when($request->query('sort') === 'price_asc', fn ($query) => $query->orderBy('price'))
+            ->when($request->query('sort') === 'price_desc', fn ($query) => $query->orderByDesc('price'))
+            ->when($request->query('sort') === 'quantity_asc', fn ($query) => $query->orderBy('quantity'))
+            ->when($request->query('sort') === 'quantity_desc', fn ($query) => $query->orderByDesc('quantity'))
+            ->latest('id')
+            ->paginate(12)
+            ->withQueryString();        if ($request->ajax()) {
             return view('products.results', compact('products'));
         }
 
