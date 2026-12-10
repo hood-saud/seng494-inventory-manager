@@ -19,8 +19,27 @@ class ProductController
         if (mb_strlen($q) > 100) {
             fail(400, 'Search is limited to 100 characters.');
         }
-        render('products/index', ['title' => 'Products', 'products' => $this->products->page($page, $q),
-            'total' => $this->products->count($q), 'page' => $page, 'q' => $q]);
+
+        $supplierId = null;
+        $supplierInput = text_input('supplier_id', $_GET);
+        if ($supplierInput !== '') {
+            $supplierId = filter_var($supplierInput, FILTER_VALIDATE_INT, [
+                'options' => ['min_range' => 1, 'max_range' => 4294967295],
+            ]);
+            if ($supplierId === false) {
+                fail(400, 'Invalid supplier ID.');
+            }
+        }
+
+        render('products/index', [
+            'title' => 'Products',
+            'products' => $this->products->page($page, $q, $supplierId),
+            'total' => $this->products->count($q, $supplierId),
+            'page' => $page,
+            'q' => $q,
+            'suppliers' => $this->suppliers->all(),
+            'supplierId' => $supplierId,
+        ]);
     }
 
     public function create(): void
