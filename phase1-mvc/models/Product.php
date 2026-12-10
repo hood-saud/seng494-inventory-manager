@@ -2,17 +2,37 @@
 
 class Product extends Model
 {
-    public function page(int $page, string $search): array
+    private function searchFilter(string $search, ?int $supplierId): array
     {
-        return $this->run('SELECT p.*, s.name AS supplier_name FROM products p JOIN suppliers s ON s.id=p.supplier_id
-            WHERE p.name LIKE :name OR p.sku LIKE :sku ORDER BY p.id DESC LIMIT 12 OFFSET :offset',
-            ['name' => '%'.$search.'%', 'sku' => '%'.$search.'%', 'offset' => ($page - 1) * 12])->fetchAll();
+        $where = ' WHERE (p.name LIKE :name OR p.sku LIKE :sku)';
+        $values = ['name' => '%'.$search.'%', 'sku' => '%'.$search.'%'];
+
+        if ($supplierId !== null) {
+            $where .= ' AND p.supplier_id = :supplier_id';
+            $values['supplier_id'] = $supplierId;
+        }
+
+        return [$where, $values];
     }
 
-    public function count(string $search): int
+    public function page(int $page, string $search, ?int $supplierId = null): array
     {
-        return (int) $this->run('SELECT COUNT(*) FROM products WHERE name LIKE :name OR sku LIKE :sku',
-            ['name' => '%'.$search.'%', 'sku' => '%'.$search.'%'])->fetchColumn();
+        [$where, $values] = $this->searchFilter($search, $supplierId);
+        $values['offset'] = ($page - 1) * 12;
+
+        $sql = 'SELECT p.*, s.name AS supplier_name
+                FROM products p JOIN suppliers s ON s.id = p.supplier_id'
+             . $where . ' ORDER BY p.id DESC LIMIT 12 OFFSET :offset';
+
+        return $this->run($sql, $values)->fetchAll();
+    }
+
+    public function count(string $search, ?int $supplierId = null): int
+    {
+        [$where, $values] = $this->searchFilter($search, $supplierId);
+        $sql = 'SELECT COUNT(*) FROM products p' . $where;
+
+        return (int) $this->run($sql, $values)->fetchColumn();
     }
 
     public function find(int $id): array|false
